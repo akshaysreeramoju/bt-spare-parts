@@ -1,0 +1,149 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  background: #ffffff;
+  overflow-x: hidden;
+}
+
+/* Hide scrollbar for product scroller */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- Mobile Responsiveness Overrides (Strictly < 1024px) --- */
+@media (max-width: 1023px) {
+  /* Hero Overrides */
+  .mobile-hero-section {
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 80vh !important;
+    margin-top: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .mobile-hero-text-wrap {
+    padding-left: 0 !important;
+    align-items: center !important;
+  }
+  .mobile-hero-h1 {
+    font-size: clamp(56px, 14vw, 84px) !important;
+    line-height: 1 !important;
+  }
+  .mobile-hero-word-row {
+    margin-bottom: 8px !important;
+  }
+  .mobile-hero-bike-wrap {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    height: clamp(300px, 45vh, 450px) !important;
+    margin: 32px auto 0 auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+
+  /* Quality Banner Overrides */
+  .mobile-quality-banner-wrap {
+    flex-direction: column !important;
+    min-height: auto !important;
+    gap: 16px !important;
+  }
+  .mobile-quality-title-left {
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+  .mobile-quality-title-right {
+    justify-content: center !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+  .mobile-quality-title-text {
+    font-size: clamp(48px, 12vw, 80px) !important;
+  }
+  .mobile-quality-anim-wrap {
+    flex: none !important;
+    width: 100% !important;
+    max-width: 320px !important;
+    aspect-ratio: 1 / 1 !important;
+    margin: 16px 0 !important;
+  }
+  .mobile-quality-bg-text {
+    white-space: nowrap !important;
+    font-size: clamp(50px, 15vw, 120px) !important;
+  }
+
+  /* Featured Product Overrides */
+  .mobile-feature-wrap {
+    flex-direction: column !important;
+    height: auto !important;
+  }
+  .mobile-feature-text-wrap {
+    max-width: 100% !important;
+    padding: 48px 32px 24px 32px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+  .mobile-feature-desc {
+    margin: 0 auto 36px auto !important;
+  }
+  .mobile-feature-img-wrap {
+    position: relative !important;
+    width: 100% !important;
+    height: 240px !important;
+    justify-content: center !important;
+  }
+  
+  /* Navbar Overrides */
+  .desktop-nav-links {
+    display: none !important;
+  }
+  .desktop-nav-icons {
+    display: none !important;
+  }
+  .mobile-hamburger-btn {
+    display: flex !important;
+  }
+
+  /* Category Grid Overrides (Horizontal Scroll) */
+  .mobile-category-grid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    gap: 16px !important;
+    padding-bottom: 12px !important; /* space for potential scrollbar / shadow */
+    -webkit-overflow-scrolling: touch !important; /* smooth scroll on iOS */
+    /* Hide scrollbar */
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+  }
+  .mobile-category-grid::-webkit-scrollbar {
+    display: none !important;
+  }
+  
+  /* Make individual cards maintain a fixed width instead of stretching/shrinking in the flex container */
+  .mobile-category-grid > button {
+    flex: 0 0 auto !important;
+    width: 140px !important;  /* Or whatever fits best, roughly 1/2 screen width */
+    scroll-snap-align: center !important;
+  }
+}
